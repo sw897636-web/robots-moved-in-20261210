@@ -8,9 +8,9 @@ Entry for the [make.fun bounty "The Robots Moved In: One-Line Joke Contest"](htt
 
 ## The joke
 
-> My laundry robot paired my socks and left the singles in a pile labelled 'unresolved issues.'
+> My laundry robot paired my socks and sent the singles to the orphanage.
 
-One gadget, one chore, one turn: the laundry robot does its job perfectly — and treats the unmatched socks as emotional baggage. 93 characters, one line, no filler.
+One gadget, one chore, one turn: the laundry robot does its job perfectly — and treats the unmatched socks as orphans. 71 characters, one line, no filler.
 
 ## How it works
 

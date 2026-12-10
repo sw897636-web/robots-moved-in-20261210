@@ -1,22 +1,25 @@
-"""Entry for The Robots Moved In: One-Line Joke Contest.
+"""One-line joke entry for the make.fun bounty
+"The Robots Moved In: One-Line Joke Contest".
 
-Writes one original one-line joke about robots taking over everyday
-life to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR/entry.txt).
+Writes a single fixed line to $MAKEFUN_OUTPUT_DIR/entry.txt
+(or /output/entry.txt when the variable is unset).
 """
 
 import os
 
-JOKE = "My laundry robot paired my socks and left the singles in a pile labelled 'unresolved issues.'"
+LINE = "My laundry robot paired my socks and sent the singles to the orphanage."
+
+# The sealed gate wants one line of 1-240 characters; fail loudly
+# here instead of shipping a bad entry.
+assert "\n" not in LINE and 1 <= len(LINE) <= 240, "entry line out of bounds"
 
 
 def main() -> None:
-    if not (1 <= len(JOKE) <= 240) or "\n" in JOKE:
-        raise ValueError("JOKE must be a single line of 1-240 characters")
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    path = os.path.join(output_dir, "entry.txt")
-    os.makedirs(output_dir, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(JOKE)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(LINE + "\n")
     print(path)
 
 
